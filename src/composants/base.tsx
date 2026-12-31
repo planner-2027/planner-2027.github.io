@@ -3,14 +3,14 @@ import { useEffect, useReducer, useRef, useState } from 'preact/hooks';
 import { sAbonner } from '../donnees/base';
 
 /** Redessine quand le planner change. */
-export function usePlanner() { const [, f] = useReducer((n: number) => n + 1, 0); useEffect(() => sAbonner(() => f(0)), []); }
+export function usePlanner() { const [, f] = useReducer((n: number) => n + 1, 0); useEffect(() => { const fin = sAbonner(() => f(0)); f(0); return fin; }, []); }
 export function useEcran(requete: string) { const [v, set] = useState(() => matchMedia(requete).matches); useEffect(() => { const m = matchMedia(requete), f = () => set(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, [requete]); return v; }
 export function useMinute() { const [, f] = useReducer((n: number) => n + 1, 0); useEffect(() => { const i = setInterval(() => f(0), 30000); return () => clearInterval(i); }, []); }
 
 /* Navigation : une adresse par écran */
 const lireRoute = () => location.hash.replace(/^#\/?/, '');
 export const aller = (r: string) => { location.hash = '/' + r; };
-export function useRoute() { const [r, set] = useState(lireRoute); useEffect(() => { const f = () => { set(lireRoute()); scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []); return r.split('/').map(decodeURIComponent); }
+export function useRoute() { const [r, set] = useState(lireRoute); useEffect(() => { const f = () => { set(lireRoute()); scrollTo(0, 0); }; addEventListener('hashchange', f); set(lireRoute()); /* l'adresse a pu changer avant l'écoute */ return () => removeEventListener('hashchange', f); }, []); return r.split('/').map(decodeURIComponent); }
 
 const T: Record<string, string> = {
   jour: 'M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M5 19l1.500-1.500M17.500 6.500 19 5', plan: 'M6.500 5h11a3 3 0 0 1 3 3v9.500a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3M3.500 10h17M8 3v4M16 3v4',

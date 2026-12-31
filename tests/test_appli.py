@@ -33,6 +33,10 @@ def test_creer_son_planner(ouvrir, profil, espace):
 def test_pays_propose(ouvrir, zone, pays, monnaie):
     g = ouvrir(zone=zone); assert g.get_by_label("Tu vis où ?").input_value() == pays
     bouton(g, "Continuer").click(); g.get_by_label("Même toute petite").fill("lire"); bouton(g, "Allumer ma première étoile").click(); g.locator("#menu").wait_for(); aller(g, "moi/reglages"); assert g.get_by_label("Monnaie").input_value() == monnaie
+def test_navigation_des_la_premiere_seconde(ouvrir):
+    """Le menu répond même si on le touche à l'instant où il apparaît."""
+    g = ouvrir(avant="new MutationObserver((l, o) => { if (document.getElementById('menu')) { o.disconnect(); location.hash = '/planning'; } }).observe(document, { childList: true, subtree: true })")
+    bouton(g, "Continuer").click(); g.get_by_label("Même toute petite").fill("lire"); bouton(g, "Allumer ma première étoile").click(); g.get_by_role("heading", name="Planning").wait_for()
 def test_iphone_installer_avant(ouvrir):
     g = ouvrir(ua=IPHONE, appli=False); g.get_by_role("heading", name="Installe-le d'abord").wait_for(); bouton(g, "Continuer ici quand même").click(); g.get_by_label("Ton prénom").wait_for()
 @pytest.mark.parametrize("ua", ["TikTok 33", "Instagram 300"])
