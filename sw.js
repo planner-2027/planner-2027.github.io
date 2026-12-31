@@ -1,4 +1,4 @@
-const C='planner-2027-v7',OK=[self.location.origin,'https://www.gstatic.com'];
+const C='planner-2027-v8',OK=[self.location.origin,'https://www.gstatic.com'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icon-192.png','polices/figtree.woff2','polices/cormorant-600-normal.woff2','polices/cormorant-500-italic.woff2','polices/imperial.woff2'].map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('planner-2027')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!OK.includes(new URL(e.request.url).origin))return;e.respondWith((e.request.mode==='navigate'?fetch(e.request.url,{cache:'no-cache'}):fetch(e.request)).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(async()=>(await caches.match(e.request,{ignoreSearch:true}))||Response.error()))});

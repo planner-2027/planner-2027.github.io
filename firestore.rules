@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Un planner en ligne : seule sa propriétaire le lit et l'écrit
+    match /planners/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['j', 't'])
+        && request.resource.data.j is string && request.resource.data.j.size() < 900000
+        && request.resource.data.t is number;
+    }
+    // Un avis anonyme : tout le monde écrit, personne ne lit
+    match /avis/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['u', 'e', 'a', 'p', 't', 'd'])
+        && request.resource.data.keys().hasAll(['u', 'e', 'a', 'p', 't', 'd'])
+        && request.resource.data.u in ['Tous les jours', 'Chaque semaine', 'Rarement', "J'ai arrêté"]
+        && request.resource.data.e in ['Oui', 'Pas encore', 'Non']
+        && request.resource.data.a in ['iPhone', 'Android', 'Autre']
+        && request.resource.data.p is string && request.resource.data.p.size() <= 40
+        && request.resource.data.t is string && request.resource.data.t.size() <= 500
+        && request.resource.data.d is string && request.resource.data.d.size() == 10;
+    }
+  }
+}
