@@ -1,0 +1,32 @@
+/* Couleurs, polices, éléments nus. Tout le reste du style lit ces variables. */
+@font-face{font-family:Figtree;src:url(/polices/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(/polices/cormorant-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Imperial Script';src:url(/polices/imperial.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Amiri;src:url(/polices/amiri.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+:root{--fond:#120C15;--surface:#1D1521;--surface2:#2A1F2F;--trait:#3B2E41;--texte:#F8ECEA;--texte2:#C9B7C4;--accent:#F0A9BF;--sur:#2A1828;--accent2:#D3A3D8;--legere:#6F4659;--erreur:#F58D6E;--bord:#8A7590;color-scheme:dark}
+[data-mode=jour]{--fond:#F5F3F8;--surface:#FFF;--surface2:#EFEAF4;--trait:#DDD6E3;--texte:#2A1828;--texte2:#665467;--accent:#A34465;--sur:#FFF;--accent2:#8C5290;--legere:#EBC3D0;--erreur:#AE371F;--bord:#8A7590;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--fond)}
+body{margin:0;background:var(--fond);color:var(--texte);font:400 17px/1.5 Figtree,system-ui,sans-serif;font-variant-numeric:lining-nums;min-height:100dvh;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,fieldset{margin:0;padding:0;border:0}
+ol{list-style:none}
+h1,h2,.gros,.geant,.chiffre,.titre-ligne{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;line-height:1.15;font-variant-numeric:lining-nums}
+h1{font-size:36px;text-wrap:balance}
+h2,.titre-ligne{font-size:22px}
+h3{font-size:15px;font-weight:600;color:var(--texte2);margin-top:12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+button:disabled{cursor:default}
+a{color:inherit;text-decoration:none}
+svg,img{display:block;max-width:100%}
+small{font-size:13px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:12px}
+.q{color:var(--texte2);font-size:15px}
+.accent{color:var(--accent)}
+.centre{text-align:center}
+.main{font:32px/1.2 'Imperial Script',cursive;color:var(--accent)}
+.geant{font-size:48px}
+.gros{font-size:28px}
+.chiffre{font-size:28px}
+.ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:no-preference){.bt,.tag,.rond,.seg>*{transition:background .15s,color .15s}dialog[open]{animation:monte .22s ease-out}@keyframes monte{from{transform:translateY(24px);opacity:0}}}

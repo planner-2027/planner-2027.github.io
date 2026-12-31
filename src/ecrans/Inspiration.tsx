@@ -1,0 +1,31 @@
+import { useRef, useState } from 'preact/hooks';
+import { Bouton, Carte, dire, Ligne, Onglets, Page, Saisie, tenter, Vide } from '../composants/base';
+import { Fiche } from '../composants/Fiche';
+import { FicheDate } from '../composants/fiches';
+import { enregistrer, ensemble, nouvelId, tous, un } from '../donnees/base';
+import { reduire } from '../donnees/image';
+import type { DateCle, Etape, Projet, Vision } from '../donnees/types';
+import { afficher } from '../regles/argent';
+import { DESSINS } from '../regles/catalogue';
+import { aujourdhui, court, ecart } from '../regles/dates';
+import { teinte } from '../regles/humeurs';
+import { R } from './actions';
+function Images() {
+  const r = useRef<HTMLInputElement>(null), [f, setF] = useState<Vision | null>(null), [n, setN] = useState(false), l = tous('vision').sort((a, b) => a.ordre - b.ordre);
+  const photo = async (x: File) => { try { const image = await reduire(x), id = nouvelId(); ensemble(() => { enregistrer('photos', { id, image }); enregistrer('vision', { id, type: 'photo', texte: 'Mon rêve', ordre: -Date.now() }); }); } catch (e) { dire((e as Error).message); } };
+  return <><div class="ranges"><Bouton clic={() => r.current!.click()}>Ajouter une photo</Bouton><Bouton sec clic={() => setN(true)}>Ajouter une phrase</Bouton></div><input ref={r} type="file" accept="image/*" hidden id="photo" onChange={(e) => { const x = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (x) void photo(x); }} /><p class="q">Tes photos restent sur ce téléphone.</p>
+    <div class="vision">{l.map((v) => <button type="button" key={v.id} onClick={() => setF(v)} style={`--c:${teinte(v.coul)}`} class={v.type}>{v.type === 'photo' ? <img src={un('photos', v.id)?.image} alt="" /> : v.type === 'dessin' && DESSINS[v.dessin] ? <svg viewBox="0 0 200 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice" dangerouslySetInnerHTML={{ __html: DESSINS[v.dessin] }} /> : null}<span class={v.type === 'phrase' ? 'main' : 'legende'}>{v.texte}</span></button>)}</div>{!l.length && <Vide>Une image ou une phrase qui te ressemble.</Vide>}
+    {(f || n) && <Fiche titre={f ? 'Modifier' : 'Une phrase'} ferme={() => { setF(null); setN(false); }} valeurs={(f ?? { coul: 'c' }) as Record<string, unknown>} retire={f ? ['vision', f.id] : undefined} champs={[{ k: 'texte', nom: f && f.type !== 'phrase' ? 'Légende' : 'Ta phrase', type: 'texte', requis: true }, ...(f && f.type !== 'phrase' ? [] : [{ k: 'coul', nom: 'Couleur', type: 'couleur' as const }])]} garde={(v) => enregistrer('vision', { ordre: -Date.now(), ...f, ...v } as Vision)} />}</>;
+}
+const TYPES = ['Livre', 'Film', 'Série', 'Podcast'];
+function Livres() {
+  const [f, setF] = useState<Partial<Projet> | null>(null), l = tous('projets').filter((p) => p.type === 'livre').sort((a, b) => a.ordre - b.ordre), etat = (x: Projet, n: number) => tenter(() => enregistrer('projets', { ...x, etat: n }));
+  return <><div class="colonnes">{([[1, 'En cours'], [0, 'À découvrir'], [2, 'Terminés']] as const).map(([n, titre]) => { const q = l.filter((x) => x.etat === n); return <div key={n}><Carte titre={titre}>{q.map((x) => <div class="ligne" key={x.id}><button type="button" class="texte" onClick={() => setF(x)}>{x.nom}<small class="q">{x.categorie}</small></button>{n === 2 ? <span class="note" role="group" aria-label={`Note de ${x.nom}`}>{[1, 2, 3, 4, 5].map((i) => <button type="button" key={i} aria-pressed={i <= x.note} aria-label={`${i} sur 5`} onClick={() => tenter(() => enregistrer('projets', { ...x, note: i }))}>★</button>)}</span> : <Bouton sec clic={() => etat(x, n + 1 === 1 ? 1 : 2)}>{n ? 'J\'ai fini' : 'Commencer'}</Bouton>}</div>)}{!q.length && <Vide>Vide</Vide>}</Carte></div>; })}</div><Bouton sec clic={() => setF({})}>Ajouter un titre</Bouton>
+    {f && <Fiche titre={f.id ? 'Titre' : 'Nouveau titre'} ferme={() => setF(null)} valeurs={{ categorie: 'Livre', etat: 0, ...f }} retire={f.id ? ['projets', f.id] : undefined} champs={[{ k: 'nom', nom: 'Titre', type: 'texte', requis: true }, { k: 'categorie', nom: 'Type', type: 'choix', choix: TYPES.map((t) => [t, t]) }, { k: 'etat', nom: 'Où j\'en suis', type: 'choix', choix: [[0, 'À découvrir'], [1, 'En cours'], [2, 'Terminé']] }, { k: 'raison', nom: 'Mes notes', type: 'long' }]} garde={(v) => enregistrer('projets', { ordre: Date.now(), ...f, ...v, type: 'livre' } as Projet)} />}</>;
+}
+function Voyages() {
+  const [f, setF] = useState<Partial<DateCle> | null>(null), j = aujourdhui(), l = tous('dates').filter((d) => d.type === 'voyage').sort((a, b) => a.jour.localeCompare(b.jour));
+  return <><div class="tuiles large">{l.map((x) => { const n = ecart(j, x.jour), nuits = x.fin ? ecart(x.jour, x.fin) : 0, bloc = (k: 'valise' | 'etapes', titre: string, ex: string) => { const e: Etape[] = x[k], ch = (y: Etape[]) => enregistrer('dates', { ...x, [k]: y }); return <><h3>{titre}</h3>{e.map((y) => <Ligne key={y.id} nom={y.nom} fait={y.fait} cocher={() => tenter(() => ch(e.map((z) => (z.id === y.id ? { ...z, fait: !z.fait } : z))))} retirer={() => tenter(() => ch(e.filter((z) => z.id !== y.id)))} />)}<Saisie label={`${titre}, ${x.nom}`} exemple={ex} ajoute={(nom) => ch([...e, { id: nouvelId(), nom, fait: false }])} /></>; };
+    return <Carte key={x.id}><div class="entre"><button type="button" class="titre-ligne" onClick={() => setF(x)}>{x.nom}</button><b class="chiffre">{n > 0 ? `J−${n}` : (x.fin || x.jour) >= j ? 'C\'est maintenant' : 'Fait'}</b></div><p class="q">{court(x.jour)}{x.fin ? ` au ${court(x.fin)}, ${nuits} nuit${nuits > 1 ? 's' : ''}` : ''}{x.budget ? `, budget ${afficher(x.budget, R().monnaie)}` : ''}</p>{bloc('valise', 'Valise', 'À emporter')}{bloc('etapes', 'Étapes', 'Nouvelle étape')}</Carte>; })}</div>{!l.length && <Vide>Compte à rebours, valise et étapes au même endroit.</Vide>}<Bouton sec clic={() => setF({})}>Nouveau voyage</Bouton>{f && <FicheDate x={{ ...f, type: 'voyage' }} ferme={() => setF(null)} />}</>;
+}
+export default ({ vue }: { vue?: string }) => <Page titre="Inspiration" retour="vie"><Onglets l={[['vie/inspiration', 'Vision'], ['vie/inspiration/livres', 'Livres'], ['vie/inspiration/voyages', 'Voyages']]} on={vue === 'livres' || vue === 'voyages' ? `vie/inspiration/${vue}` : 'vie/inspiration'} />{vue === 'livres' ? <Livres /> : vue === 'voyages' ? <Voyages /> : <Images />}</Page>;
