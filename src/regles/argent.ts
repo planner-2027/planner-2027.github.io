@@ -13,6 +13,8 @@ export function afficher(v: number, m: string) {
   const d = versNombre(v, m), rond = Number.isInteger(d);
   return d.toLocaleString('fr-FR', { minimumFractionDigits: rond ? 0 : 2, maximumFractionDigits: rond ? 0 : decimales(m) }) + '\u00a0' + m;
 }
+/** Pour une estimation : sans les centimes, arrondi vers le bas. */
+export const environ = (v: number, m: string) => { const u = 10 ** decimales(m); return afficher(v >= u ? Math.floor(v / u) * u : v, m); };
 interface Mvt { montant: number; sens: 'd' | 'r'; jour: string; categorie: string }
 export function bilanDuMois(l: Mvt[], mois: string, jour: string) {
   const x = l.filter((e) => e.jour.startsWith(mois)), somme = (s: string) => x.filter((e) => e.sens === s).reduce((n, e) => n + e.montant, 0);

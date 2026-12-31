@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { compter, migrer } from '../src/donnees/migration';
 import { completer, erreurDe, SCHEMA, TABLES } from '../src/donnees/schema';
 
-const ancien = JSON.parse(readFileSync('tests/ancien-planner.json', 'utf8'));
+const ancien = JSON.parse(readFileSync('tests/ancien/planner.json', 'utf8'));
 const stock = new Map<string, string>();
 const neuf = async () => { vi.resetModules(); return { ...(await import('../src/donnees/base')), ...(await import('../src/donnees/sauvegarde')) }; };
 beforeEach(() => {

@@ -6,9 +6,9 @@ import type { Contenu, NomTable, Reglages, Tables } from './types';
 
 type Memoire = { [T in NomTable]: Map<string, Tables[T]> };
 type Avant = [NomTable, string, Tables[NomTable] | undefined];
-const NOM = 'planner', ANCIEN = 'p2027', DELAI = 400, GARDE = 90 * 864e5;
+const NOM = 'planner', ANCIEN = 'p2027', GARDE = 90 * 864e5;
 const neuve = () => Object.fromEntries(TABLES.map((t) => [t, new Map()])) as unknown as Memoire;
-let mem = neuve(), idb: IDBPDatabase | null = null, minuteur = 0, groupe: Avant[] | null = null, dernier: Avant[] = [];
+let mem = neuve(), idb: IDBPDatabase | null = null, prevu = false, groupe: Avant[] | null = null, dernier: Avant[] = [];
 const aEcrire = new Map<string, [NomTable, string]>(), abonnes = new Set<() => void>();
 export const etat = { echec: false };
 
@@ -25,7 +25,7 @@ function poser<T extends NomTable>(t: T, id: string, e: Tables[T] | undefined) {
   if (e) m.set(id, e); else m.delete(id);
   if (groupe) groupe.push(avant); else dernier = [avant];
   aEcrire.set(`${t}/${id}`, [t, id]);
-  clearTimeout(minuteur); minuteur = setTimeout(ecrire, DELAI) as unknown as number;
+  if (!prevu) { prevu = true; queueMicrotask(() => { prevu = false; void ecrire(); }); } // tout de suite : fermer l'appli juste après un ajout ne perd rien
   if (!groupe) prevenir();
 }
 /** Ajoute ou modifie. Refuse un élément invalide au lieu de l'enregistrer à moitié. */
@@ -43,7 +43,6 @@ export function annuler() { const l = dernier; dernier = []; groupe = []; for (c
 
 /** Écrit tout ce qui a changé, en une seule transaction. */
 export async function ecrire(): Promise<void> {
-  clearTimeout(minuteur);
   if (!aEcrire.size) return;
   const lot = [...aEcrire.values()]; aEcrire.clear();
   try {

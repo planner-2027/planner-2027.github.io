@@ -40,7 +40,7 @@ function Ecran() {
 const ONGLETS: [string, string, string][] = [['', 'jour', 'Aujourd\'hui'], ['planning', 'plan', 'Planning'], ['habitudes', 'hab', 'Habitudes'], ['vie', 'vie', 'Ma vie']];
 function Menu() {
   const [a = ''] = useRoute(), on = a === 'moi' ? 'vie' : a, lien = ([r, i, n]: [string, string, string]) => <a key={r} href={`#/${r}`} aria-current={on === r ? 'page' : undefined}><Icone n={i} />{n}</a>;
-  return <nav id="menu" aria-label="Navigation principale"><b class="marque">Planner 2027</b>{ONGLETS.slice(0, 2).map(lien)}<a class="ajout" href="#/ajouter"><span><Icone n="plus" /></span><em>Ajouter</em></a>{ONGLETS.slice(2).map(lien)}</nav>;
+  return <nav id="menu" aria-label="Navigation principale"><b class="marque">Planner 2027</b>{ONGLETS.slice(0, 2).map(lien)}<a class="ajout" href="#/ajouter" aria-label="Ajouter"><span><Icone n="plus" /></span><em>Ajouter</em></a>{ONGLETS.slice(2).map(lien)}</nav>;
 }
 function Appli() {
   usePlanner();

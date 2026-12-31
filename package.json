@@ -7,13 +7,14 @@
     "types": "tsc --noEmit",
     "regles": "vitest run",
     "build": "tsc --noEmit && vite build",
-    "tests": "npm run types && npm run regles && vite build && python3 -m pytest tests -q"
+    "tests": "npm run types && npm run regles && vite build && python3 -m pytest tests -q -n 4"
   },
   "dependencies": {
     "idb": "8.0.4",
     "preact": "11.3.0"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "fake-indexeddb": "6.2.9",
     "typescript": "7.1.2",
     "vite": "8.4.6",

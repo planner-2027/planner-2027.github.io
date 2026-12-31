@@ -8,6 +8,7 @@
 .page>.bt{justify-self:start}
 @media (min-width:700px){.colonnes{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.colonnes>div{gap:24px}.tuiles,.espaces{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1101px){.colonnes:not(.deux){grid-template-columns:repeat(3,minmax(0,1fr))}.tuiles:not(.large),.espaces{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:700px) and (max-width:1100px){.colonnes:not(.deux)>div:first-child{grid-row:span 2}.colonnes:not(.deux)>div:nth-child(3){grid-column:2}}
 /* Première ouverture */
 .debut{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;max-width:520px;margin:0 auto;padding:calc(32px + env(safe-area-inset-top)) 20px 48px}
 .etapes{display:grid;gap:16px}
@@ -28,7 +29,7 @@
 .ciel circle{fill:var(--fond);stroke:currentColor;stroke-width:1.2}
 .ciel .allumee circle{fill:var(--accent);stroke:none}
 .ciel .allumee circle:first-child{opacity:.2}
-.ciel>div{margin-top:-12px}
+.ciel svg+div{margin-top:-12px}
 .perle i,.perle-s{display:block;width:22px;height:22px;border-radius:50%;background:var(--c)}
 .perle i.vide{padding:0;border:2px dashed var(--bord)}
 .forte{border-color:var(--accent)}
@@ -49,7 +50,7 @@
 .cadran{width:min(280px,100%);margin:0 auto}
 .cadran circle{fill:none;stroke:var(--surface2);stroke-width:8}
 .cadran .plein{stroke:var(--accent);stroke-linecap:round}
-.cadran text{fill:var(--texte);font:600 64px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums tabular-nums}
+.cadran text{fill:var(--texte);font:600 64px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums}
 .robot .saisie{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));padding:8px 0;background:var(--fond)}
 /* Planning */
 .ruban{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -90,7 +91,7 @@
 /* Ma vie */
 .espaces .carte{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;min-height:80px}
 .espaces b,.espaces small{display:block}
-.passe{opacity:.72}
+.passe{background:none}
 .moment{width:56px;text-align:left!important;flex:none}
 .choix{display:grid;max-height:45dvh;overflow:auto}
 .limite{display:grid;gap:8px;min-height:48px;width:100%;align-content:center}
@@ -100,6 +101,7 @@
 .pile{display:grid;gap:8px;align-content:start}
 .idee{display:grid;gap:4px;padding:12px;border-radius:12px;background:var(--surface2);border-left:4px solid var(--c)}
 .idee .texte{min-height:44px;font-weight:600}
+.idee .bt{min-height:44px;padding:4px 14px;font-size:15px;background:var(--surface)}
 .idee .rond{background:var(--surface)}
 .kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
 .kanban .carte{min-height:320px;padding:12px}
@@ -113,7 +115,7 @@
 @media (min-width:700px){.vision{columns:3}}@media (min-width:1101px){.vision{columns:4}}
 .arabe{font:28px/1.9 Amiri,serif;text-align:center}
 .compteur{display:grid;place-items:center;align-content:center;width:160px;height:160px;margin:8px auto;border-radius:50%;border:3px solid var(--accent);color:var(--texte2)}
-.compteur b{font:600 48px/1 'Cormorant Garamond',serif;color:var(--texte)}
+.compteur b{font:600 48px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--texte)}
 /* Moi */
 .humeurs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .humeurs button{display:grid;justify-items:center;gap:8px;min-height:96px;padding:12px 4px;border-radius:12px;font-size:15px;text-align:center;align-content:center;overflow-wrap:normal}

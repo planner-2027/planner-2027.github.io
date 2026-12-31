@@ -2,7 +2,7 @@ import { Bouton, Icone, Lien, Page, aller, tenter } from '../composants/base';
 import { tous } from '../donnees/base';
 import type { Espace } from '../donnees/types';
 import { afficher, bilanDuMois } from '../regles/argent';
-import { aujourdhui, dans } from '../regles/dates';
+import { aujourdhui, dans, majuscule } from '../regles/dates';
 import { ESPACES } from '../regles/profils';
 import { resteMenage } from '../regles/suivis';
 import { aVenir } from '../regles/taches';
@@ -14,7 +14,7 @@ function resume(e: Espace): string {
   if (e === 'maison') { const n = tous('menage').filter((x) => resteMenage(x, j) <= 0).length; return n ? `${n} chose${n > 1 ? 's' : ''} à faire` : 'Repas, ménage, listes'; }
   if (e === 'argent') { const b = bilanDuMois(tous('mouvements'), j.slice(0, 7), j); return b.recu ? `${afficher(b.reste, R().monnaie)} restants` : `${afficher(b.depense, R().monnaie)} dépensés`; }
   if (e === 'projets') { const n = tous('projets').filter((p) => p.type === 'objectif').length; return n ? `${n} objectif${n > 1 ? 's' : ''}` : 'Objectifs et contenu'; }
-  return ESPACES[e].contient;
+  return majuscule(ESPACES[e].contient);
 }
 export function Espaces() {
   const l = R().espaces;

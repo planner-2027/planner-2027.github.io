@@ -14,7 +14,7 @@ import { cocherHabitude, cocherTache, journal, R, reporterTaches, suivis } from 
 const alea = (x: number) => Math.abs(Math.sin(x * 12.9898 + 4.1) * 43758.5453) % 1;
 function Ciel({ l, j }: { l: Tache[]; j: string }) {
   const x = l.slice(0, 12), n = x.length, f = x.filter((t) => estFaite(t, j)).length, p = x.map((_, i) => [n < 2 ? 250 : 190 + (i * 140) / (n - 1), 22 + alea(i + 2) * 42]);
-  return <section class="ciel"><svg viewBox="0 0 350 128" role="img" aria-label={`${f} étoiles allumées sur ${n}`} preserveAspectRatio="xMaxYMin meet">{n > 1 && <path d={'M' + p.map((a) => a.join(' ')).join('L')} />}{p.map(([a, b], i) => estFaite(x[i], j) ? <g key={x[i].id} class="allumee"><circle cx={a} cy={b} r="13" /><circle cx={a} cy={b} r="5" /></g> : <circle key={x[i].id} cx={a} cy={b} r="5" />)}</svg><div><p class="main">{PHRASES[enDate(j).getDate() % PHRASES.length]}</p><p class="q">{n ? `${f} étoile${f > 1 ? 's' : ''} allumée${f > 1 ? 's' : ''} sur ${n}` : 'Ajoute une chose, elle devient une étoile'}</p></div></section>;
+  return <section class="ciel">{n > 0 && <svg viewBox="0 0 350 128" role="img" aria-label={`${f} étoiles allumées sur ${n}`} preserveAspectRatio="xMaxYMin meet">{n > 1 && <path d={'M' + p.map((a) => a.join(' ')).join('L')} />}{p.map(([a, b], i) => estFaite(x[i], j) ? <g key={x[i].id} class="allumee"><circle cx={a} cy={b} r="13" /><circle cx={a} cy={b} r="5" /></g> : <circle key={x[i].id} cx={a} cy={b} r="5" />)}</svg>}<div><p class="main">{PHRASES[enDate(j).getDate() % PHRASES.length]}</p><p class="q">{n ? `${f} étoile${f > 1 ? 's' : ''} allumée${f > 1 ? 's' : ''} sur ${n}` : 'Ajoute une chose, elle devient une étoile'}</p></div></section>;
 }
 /** Une seule carte de rappel à la fois. */
 function Rappel() {

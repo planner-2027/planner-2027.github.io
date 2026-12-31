@@ -23,7 +23,7 @@ export const Icone = ({ n, t = 24 }: { n: string; t?: number }) => <svg aria-hid
 
 interface PropsBouton { children: ComponentChildren; clic?: () => void; sec?: boolean; plein?: boolean; type?: 'button' | 'submit'; inactif?: boolean; danger?: boolean }
 export const Bouton = ({ children, clic, sec, plein, type = 'button', inactif, danger }: PropsBouton) => <button type={type} disabled={inactif} class={`bt ${sec ? 'sec' : ''} ${plein ? 'plein' : ''} ${danger ? 'danger' : ''}`} onClick={clic}>{children}</button>;
-export const BoutonIcone = ({ n, nom, clic, t }: { n: string; nom: string; clic: () => void; t?: number }) => <button type="button" class="rond" aria-label={nom} title={nom} onClick={clic}><Icone n={n} t={t} /></button>;
+export const BoutonIcone = ({ n, nom, clic, t, inactif }: { n: string; nom: string; clic: () => void; t?: number; inactif?: boolean }) => <button type="button" class="rond" disabled={inactif} aria-label={nom} title={nom} onClick={clic}><Icone n={n} t={t} /></button>;
 export const Page = ({ titre, sous, retour, droite, children }: { titre: string; sous?: string; retour?: string; droite?: ComponentChildren; children: ComponentChildren }) => (
   <main class="page"><header class="tete">{retour !== undefined && <a class="rond nu" href={`#/${retour}`} aria-label="Retour"><Icone n="retour" /></a>}<div><h1>{titre}</h1>{sous && <p class="q">{sous}</p>}</div>{droite && <div class="droite">{droite}</div>}</header>{children}</main>
 );
